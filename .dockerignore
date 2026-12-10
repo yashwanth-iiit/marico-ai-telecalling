@@ -1,0 +1,10 @@
+**
+!Dockerfile
+!nginx.marico.conf
+!nginx.main.conf
+!requirements.txt
+!requirements-scale.txt
+!Marico_Synthetic_Data.xlsx
+!marico/
+!marico/**
+marico/**/__pycache__/

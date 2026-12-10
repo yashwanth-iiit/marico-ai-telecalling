@@ -1,0 +1,57 @@
+name: marico-scale
+
+x-app: &app
+  build:
+    context: .
+    target: app
+  environment:
+    MARICO_DATABASE_URL: postgresql://marico:marico-local-only@db:5432/marico
+    OPENROUTER_API_KEY: ${OPENROUTER_API_KEY:-}
+    SARVAM_API_KEY: ${SARVAM_API_KEY:-}
+  depends_on:
+    db:
+      condition: service_healthy
+
+services:
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_USER: marico
+      POSTGRES_PASSWORD: marico-local-only
+      POSTGRES_DB: marico
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U marico -d marico"]
+      interval: 3s
+      timeout: 2s
+      retries: 20
+
+  api:
+    <<: *app
+    expose:
+      - "8765"
+    restart: on-failure
+    stop_grace_period: 65s
+
+  dial:
+    <<: *app
+    command: ["python", "-m", "marico.worker", "run", "--kind", "dial"]
+    restart: on-failure
+
+  orders:
+    <<: *app
+    command: ["python", "-m", "marico.worker", "run", "--kind", "order"]
+    restart: on-failure
+
+  proxy:
+    build:
+      context: .
+      target: proxy
+    depends_on:
+      - api
+    ports:
+      - "127.0.0.1:8766:80"
+
+volumes:
+  pgdata:

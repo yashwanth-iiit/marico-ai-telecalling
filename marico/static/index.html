@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Marico · Retail call simulator</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="wordmark"><span class="mark" aria-hidden="true">M</span><div><strong>Marico</strong><span>General Trade</span></div></div>
+    <div id="provider" class="status" role="status">Checking connection</div>
+  </header>
+  <main>
+    <div class="intro"><p>SALES OPERATIONS</p><h1>Retail call simulator</h1></div>
+    <section class="card setup" aria-label="Call setup">
+      <div class="setup-fields">
+        <label>Retailer<select id="retailer"></select></label>
+        <label>Simulated time in IST<input id="clock" type="datetime-local"></label>
+        <label>Conversation<select id="channel"><option value="voice">Voice</option><option value="text">Typed</option></select></label>
+        <button id="start" class="primary" type="button" disabled>Start outbound call</button>
+      </div>
+      <p id="outlet-detail" class="secondary"></p>
+    </section>
+    <p id="error" role="alert" hidden></p>
+    <div class="workspace">
+      <section class="card conversation" aria-label="Call">
+        <div class="card-head"><div><h2>Conversation</h2><p id="call-state" aria-live="polite">Ready to start</p></div><button id="end" class="quiet" type="button" disabled>End call</button></div>
+        <div id="transcript" role="log" aria-label="Call transcript" tabindex="0"><div class="empty"><span class="empty-icon" aria-hidden="true">◉</span><p>Your live transcript will appear here.</p></div></div>
+        <div class="voice-controls" id="voice-controls" hidden>
+          <button id="record" type="button" class="mic" disabled>Start recording</button>
+          <button id="replay" type="button" class="quiet" disabled>Replay reply</button>
+          <p class="secondary" id="voice-state" aria-live="polite"></p>
+        </div>
+        <form id="turn-form" class="composer">
+          <label class="sr-only" for="utterance">Retailer reply</label>
+          <input id="utterance" maxlength="2000" placeholder="Type the retailer’s reply" disabled autocomplete="off">
+          <button type="submit" id="send" class="primary" disabled>Send</button>
+        </form>
+      </section>
+      <aside class="sidebar">
+        <section class="card order" aria-label="Order">
+          <div class="card-head"><div><h2>Order</h2><p id="order-state">Waiting for products</p></div><span class="tag" id="cart-count">0 items</span></div>
+          <div id="lines"><p class="secondary">Products appear here as the retailer requests them.</p></div>
+          <div class="order-total"><span>Total</span><strong id="total">₹0</strong></div>
+          <a id="download" class="primary download" hidden>Download order JSON</a>
+        </section>
+        <section class="card followups" aria-label="Follow-ups">
+          <div class="card-head"><div><h2>Follow-ups</h2><p>Callbacks, complaints and handoffs</p></div><button id="refresh" type="button" class="quiet">Refresh</button></div>
+          <div id="followups"><p class="secondary">No follow-ups recorded.</p></div>
+        </section>
+      </aside>
+    </div>
+    <details class="card guide"><summary>Workbook test scenarios</summary><div id="scenarios"></div></details>
+  </main>
+</body>
+</html>

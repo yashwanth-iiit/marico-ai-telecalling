@@ -1,0 +1,3 @@
+-r requirements.txt
+psycopg[binary]==3.2.13
+psycopg-pool==3.3.4
